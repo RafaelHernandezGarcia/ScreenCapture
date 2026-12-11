@@ -19,8 +19,16 @@ Keys in use:
 """
 import json
 import os
+import sys
 
-CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
+if getattr(sys, "frozen", False) and sys.platform == "darwin":
+    # The signed .app must stay unmodified (a file written inside it breaks the
+    # signature and macOS refuses to launch it), so settings live outside it.
+    _CONFIG_DIR = os.path.expanduser("~/Library/Application Support/ScreenCapture")
+    os.makedirs(_CONFIG_DIR, exist_ok=True)
+    CONFIG_PATH = os.path.join(_CONFIG_DIR, "config.json")
+else:
+    CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
 
 DEFAULTS = {
     "hotkey_name": "Print",
