@@ -59,7 +59,7 @@ if [ "$OS_TYPE" = "Darwin" ]; then
     cat > "$LAUNCHER" <<LAUNCHER_EOF
 #!/bin/bash
 cd "$INSTALL_DIR"
-"$VENV_DIR/bin/python3" main.py &
+"$VENV_DIR/bin/python3" "$INSTALL_DIR/main.py" &
 disown
 LAUNCHER_EOF
     chmod +x "$LAUNCHER"
@@ -100,7 +100,8 @@ PLIST_EOF
     cat > "$APP_DIR/Contents/MacOS/ScreenCapture" <<EXEC_EOF
 #!/bin/bash
 cd "$INSTALL_DIR"
-exec -a "ScreenCapture" "$VENV_DIR/bin/python3" main.py
+# Absolute script path: menu-bar tools (Overflow) name Python apps after the script folder.
+exec -a "ScreenCapture" "$VENV_DIR/bin/python3" "$INSTALL_DIR/main.py"
 EXEC_EOF
     chmod +x "$APP_DIR/Contents/MacOS/ScreenCapture"
 
